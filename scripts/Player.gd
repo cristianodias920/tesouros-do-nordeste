@@ -52,6 +52,9 @@ var floor_friction: float = 1.0 # 1.0 = chão normal; menor = escorregadio
 var k: float = 1.0          # escala do mundo atual (1 = trilha principal, 0.6 = fundo)
 var no_fundo: bool = false
 var viajando: bool = false  # atravessando portal
+var na_estrada: bool = false  # no trecho de estrada (vista de cima): o Zeca da plataforma fica parado e escondido
+var canoa: Node = null       # remando a canoa da lagoa (Fase 3)
+const CANOA_SPEED: float = 400.0
 var portal_cooldown: float = 0.0
 var trot_phase: float = 0.0
 var fade_rect: ColorRect
@@ -169,7 +172,7 @@ func apply_character_scale() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tempo_do_chapeu(delta)   # conta mesmo afogando/no portal: o chapéu perdido volta em ~2 s
-	if viajando or afogando:
+	if viajando or afogando or na_estrada:
 		velocity = Vector2.ZERO
 		return
 	if portal_cooldown > 0:
@@ -258,6 +261,8 @@ func _physics_process(delta: float) -> void:
 	var input_x: float = Input.get_axis("move_left", "move_right")
 
 	var target_speed: float = MOUNTED_SPEED if is_mounted else WALK_SPEED
+	if canoa != null:
+		target_speed = CANOA_SPEED   # remando
 	if rapadura_timer > 0:
 		target_speed += RAPADURA_SPEED_BOOST
 	target_speed *= k
@@ -584,6 +589,8 @@ func _poeira_dourada(pos: Vector2) -> void:
 
 func _continuar_do_checkpoint() -> void:
 	# depois do FIM DA AVENTURA: volta ao último checkpoint com os corações cheios
+	if na_estrada:
+		return   # na estrada quem volta ao checkpoint é a própria Estrada
 	visible = true
 	afogando = false
 	falling_handled = false
@@ -671,6 +678,8 @@ func update_animation() -> void:
 				target_anim = "jump"
 			else:
 				target_anim = "fall"
+		elif canoa != null:
+			target_anim = "idle"   # em pé na canoa, remando (o remo é da canoa)
 		elif abs(velocity.x) > 20.0 * k:
 			target_anim = "walk"
 			target_speed_scale = clamp(abs(velocity.x) / (WALK_SPEED * k), 0.6, 1.4)

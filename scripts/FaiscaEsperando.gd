@@ -13,6 +13,8 @@ var t: float = 0.0
 var armado: bool = false
 var sprite: Sprite2D
 var aviso: Label
+var fixo: bool = false          # não some quando o Zeca volta ao checkpoint (ex.: no cais da lagoa)
+var texto: String = "O Faísca espera aqui!"
 
 func iniciar(p: Node2D) -> void:
 	zeca = p
@@ -27,7 +29,7 @@ func iniciar(p: Node2D) -> void:
 	sprite.flip_h = p.facing_direction < 0
 	add_child(sprite)
 	aviso = Label.new()
-	aviso.text = "O Faísca espera aqui!"
+	aviso.text = texto
 	aviso.add_theme_font_size_override("font_size", 24)
 	aviso.add_theme_color_override("font_color", Color(0.98, 0.92, 0.75))
 	aviso.add_theme_color_override("font_outline_color", Color(0.25, 0.15, 0.05))
@@ -39,8 +41,8 @@ func iniciar(p: Node2D) -> void:
 	add_child(aviso)
 	p.get_parent().add_child(self)
 	global_position = p.global_position
-	GameManager.player_respawned.connect(_sumir)
-	if GameManager.has_signal("continuou_do_checkpoint"):
+	if not fixo:
+		GameManager.player_respawned.connect(_sumir)
 		GameManager.continuou_do_checkpoint.connect(_sumir)
 
 func _sumir() -> void:
@@ -57,7 +59,7 @@ func _process(delta: float) -> void:
 	aviso.position.y = (-250.0 + sin(t * 3.0) * 5.0) * k
 	if not is_instance_valid(zeca):
 		return
-	if zeca.is_mounted or GameManager.is_level_ended or not zeca.visible or zeca.get("afogando") == true or zeca.get("viajando") == true:
+	if zeca.is_mounted or zeca.get("canoa") != null or GameManager.is_level_ended or not zeca.visible or zeca.get("afogando") == true or zeca.get("viajando") == true:
 		return
 	var d: Vector2 = zeca.global_position - global_position
 	var perto: bool = abs(d.x) < ALCANCE_X * k and abs(d.y) < ALCANCE_Y * k

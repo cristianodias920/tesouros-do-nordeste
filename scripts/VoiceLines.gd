@@ -34,12 +34,24 @@ const LINES: Dictionary = {
 	"cris_cristais": "Olha esses cristais! Que riqueza é essa, hein?",
 	"cris_extremo_sul": "O extremo sul do Piauí! Que vista, Faísca!",
 	"cris_todos_tesouros": "Todos os tesouros de Cristalândia! Ô terra rica!",
+	# ---- Fase 3: Riacho Frio e Parnaguá (textos para aprovação; por enquanto só o balão) ----
+	"rf_inicio": "Riacho Frio e Parnaguá, aqui vou eu!",
+	"rf_riacho": "Olha o Riacho Frio! Foi ele que deu o nome da cidade!",
+	"rf_festejo": "Chegou o festejo da padroeira! Nossa Senhora do Perpétuo Socorro!",
+	"rf_caminho_parnagua": "Parnaguá é logo ali. Uma das cidades mais antigas do Piauí!",
+	"rf_igreja_livramento": "A Igreja de Nossa Senhora do Livramento, padroeira de Parnaguá!",
+	"rf_lagoa": "A Lagoa de Parnaguá! Que beleza é essa, Faísca!",
+	"rf_canoa": "Canoa na lagoa! Agora eu atravesso essa água toda!",
+	"rf_piranha": "Piranha! Olha as bolhas: ela vai pular!",
+	"rf_peixe": "Peixe da lagoa! Que fartura!",
+	"rf_todos_tesouros": "Todos os tesouros de Riacho Frio e Parnaguá! Ô terra rica!",
 }
 # Falas genéricas que mudam de texto conforme a fase (o resto é igual em todas)
 const ALIAS_FASE: Dictionary = {
 	"fase2_cristalandia": {"inicio": "cris_inicio", "todos_tesouros": "cris_todos_tesouros"},
+	"fase3_riacho_frio": {"inicio": "rf_inicio", "todos_tesouros": "rf_todos_tesouros"},
 }
-const REPEAT_COOLDOWN: Dictionary = {"agua_cai": 30.0, "rapadura": 25.0, "volta_faisca": 15.0, "cris_buriti_doce": 40.0}
+const REPEAT_COOLDOWN: Dictionary = {"agua_cai": 30.0, "rapadura": 25.0, "volta_faisca": 15.0, "cris_buriti_doce": 40.0, "rf_peixe": 40.0}
 
 var played: Dictionary = {}      # id -> tempo (s) da última vez
 var history: Array = []          # ids na ordem em que tocaram (usado nos testes)
@@ -208,7 +220,10 @@ func _place() -> void:
 	balloon.size = Vector2.ZERO
 	balloon.reset_size()
 	var head := Vector2(vp.x * 0.5, vp.y * 0.35)
-	if p and p.is_inside_tree():
+	var alvo = get_tree().get_first_node_in_group("voz_alvo")   # ex.: trecho de estrada (vista de cima)
+	if alvo and alvo.visible and alvo.has_method("ponto_cabeca"):
+		head = alvo.ponto_cabeca()
+	elif p and p.is_inside_tree():
 		var h: float = 230.0 if p.is_mounted else 215.0
 		if p.has_method("chapeu_na_cabeca") and p.chapeu_na_cabeca():
 			h += 12.0   # o chapéu de couro é um pouco mais alto que o de palha

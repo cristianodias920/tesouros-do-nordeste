@@ -24,6 +24,7 @@ const Fases = preload("res://scripts/Fases.gd")
 var intro: Control
 var voz_inicio: bool = true   # a cena de teste do chapéu desliga ("Corrente, aqui vou eu!")
 var intro_time: float = 0.0
+var esconder_toque: bool = false
 const INTRO_DUR: float = 3.0
 var gems_panel: Panel
 var tex_heart_full: Texture2D
@@ -116,6 +117,8 @@ func _process(_delta: float) -> void:
 		intro_time += _delta
 		if intro_time >= INTRO_DUR:
 			_close_intro()
+	if esconder_toque:
+		touch_controls.visible = false   # ex.: trecho de estrada (tem botões próprios)
 	# O botão de coice no toque só aparece montado no Faísca
 	if btn_action:
 		btn_action.visible = GameManager.is_mounted
@@ -950,6 +953,14 @@ func mostrar_dica_remontar() -> void:
 	Progresso.set_opcao("dica_remontar", true)
 	_texto_dica(dica_descer, "O Faísca fica parado esperando.\nEncoste nele (ou pule em cima) para montar de novo!")
 	dica_descer_t = 5.0
+	dica_descer.visible = true
+
+# Fase 3: primeira vez na canoa da lagoa
+func mostrar_dica_canoa() -> void:
+	var cel: bool = GameManager.celular
+	var txt: String = "Na canoa: setas para remar e o botão de pulo para pular.\nPiranha! Quando subirem bolhas, ela vai pular." if cel else "Na canoa: setas (ou A e D) para remar, Espaço ou W para pular.\nPiranha! Quando subirem bolhas, ela vai pular."
+	_texto_dica(dica_descer, txt)
+	dica_descer_t = 6.0
 	dica_descer.visible = true
 
 func _caixa_baixa_perto(p) -> bool:

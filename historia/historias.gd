@@ -53,4 +53,20 @@ const HISTORIAS: Dictionary = {
 		 "texto": "Bora juntar os tesouros dessa terra de cristais. Vamos embora, Faísca!",
 		 "audio": "res://audio/historia/cris_h4.ogg", "balao": Vector2(0.42, 0.14), "alvo": Vector2(0.3, 0.4)},
 	],
+	# Fase 3 — Riacho Frio e Parnaguá (textos do plano; voz ainda não gravada: por enquanto só o balão).
+	# Quando gravar: res://audio/historia/rf_h1..4.ogg
+	"riacho_frio": [
+		{"imagem": "res://historia/riacho_frio/card1.jpg", "quem": "zeca",
+		 "texto": "Cristalândia foi um brinco, Faísca! Agora a gente segue viagem: Riacho Frio fica logo ali na estrada.",
+		 "audio": "res://audio/historia/rf_h1.ogg", "balao": Vector2(0.66, 0.18), "alvo": Vector2(0.27, 0.3)},
+		{"imagem": "res://historia/riacho_frio/card2.jpg", "quem": "zeca",
+		 "texto": "Olha esse riacho! Foi ele que deu o nome da cidade. Água boa, terra rica, gente da melhor.",
+		 "audio": "res://audio/historia/rf_h2.ogg", "balao": Vector2(0.7, 0.16), "alvo": Vector2(0.4, 0.33)},
+		{"imagem": "res://historia/riacho_frio/card3.jpg", "quem": "zeca",
+		 "texto": "E ali na frente é Parnaguá, uma das cidades mais antigas do Piauí. Tem uma lagoa do tamanho do mundo!",
+		 "audio": "res://audio/historia/rf_h3.ogg", "balao": Vector2(0.62, 0.15), "alvo": Vector2(0.24, 0.33)},
+		{"imagem": "res://historia/riacho_frio/card4.jpg", "quem": "zeca",
+		 "texto": "Duas terras, uma viagem só. Bora juntar os tesouros dessa água toda. Vamos embora, Faísca!",
+		 "audio": "res://audio/historia/rf_h4.ogg", "balao": Vector2(0.64, 0.14), "alvo": Vector2(0.31, 0.36)},
+	],
 }

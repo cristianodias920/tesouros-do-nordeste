@@ -10,10 +10,14 @@ const LISTA: Array = [
 	 "cena": "res://scenes/Fase2_Cristalandia.tscn", "historia": "cristalandia",
 	 "frase": "A terra dos cristais, bem aqui do lado de Corrente",
 	 "imagem": "res://historia/cristalandia/card2.jpg"},
-	{"id": "fase3_riacho_frio", "num": 3, "nome": "Riacho Frio",
+	{"id": "fase3_riacho_frio", "num": 3, "nome": "Riacho Frio e Parnaguá",
+	 "cena": "res://scenes/Fase3_RiachoFrio.tscn", "historia": "riacho_frio",
+	 "frase": "Das águas frias à grande lagoa",
+	 "imagem": "res://historia/riacho_frio/card3.jpg"},
+	{"id": "fase4_proxima", "num": 4, "nome": "Próxima aventura",
 	 "cena": "", "historia": "",
-	 "frase": "Mais uma aventura pelo extremo sul do Piauí",
-	 "imagem": "res://historia/cristalandia/card4.jpg"},
+	 "frase": "Mais uma aventura pelo sul do Piauí",
+	 "imagem": "res://historia/riacho_frio/card4.jpg"},
 ]
 
 static func info(id: String) -> Dictionary:

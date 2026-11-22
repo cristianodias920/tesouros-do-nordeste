@@ -128,16 +128,19 @@ func continuar_do_checkpoint() -> void:
 
 # Trechos da fase (para dizer onde ainda há tesouros), na ordem do percurso
 func areas_da_fase() -> Array:
+	var cena = get_tree().current_scene
+	if FASE_ID != "fase1_corrente" and cena and cena.has_method("areas_da_fase"):
+		return cena.areas_da_fase()
 	if FASE_ID == "fase2_cristalandia":
 		return ["Caminho de Corrente", "Centro e festejo de Sant'Ana", "Rio Palmeira e nascente", "Comunidade Esperança", "Veios de cristal", "Chapada da Limpeza"]
 	return ["Começo e Rio Corrente", "Centro de Corrente", "Torre e nuvens", "Vereda de buritis", "Rio Paraim", "Serra Dois Irmãos", "Rio Corrente e ExpoCorrente"]
 
 func area_de(pos: Vector2) -> String:
-	if FASE_ID == "fase2_cristalandia":
+	if FASE_ID != "fase1_corrente":
 		var cena = get_tree().current_scene
 		if cena and cena.has_method("area_de"):
 			return cena.area_de(pos)
-		return "Cristalândia"
+		return String(FASE_ID)
 	if pos.x > 30000:
 		return "Serra Dois Irmãos"
 	if pos.x < 6200:
@@ -157,7 +160,11 @@ func tesouros_restantes_por_area(tree: SceneTree) -> Dictionary:
 		res[a] = int(res.get(a, 0)) + 1
 	for g in tree.get_nodes_in_group("gemas"):
 		if is_instance_valid(g) and not g.get("collected"):
-			add.call(g.global_position)
+			var fixa = g.get("area_fixa")   # tesouros da estrada (vista de cima) dizem o trecho
+			if fixa != null and String(fixa) != "":
+				res[String(fixa)] = int(res.get(String(fixa), 0)) + 1
+			else:
+				add.call(g.global_position)
 	for c in tree.get_nodes_in_group("caixotes"):
 		if c.get("content_type") == "gema" and not c.is_opened:
 			add.call(c.global_position)

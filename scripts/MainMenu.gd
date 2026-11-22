@@ -33,7 +33,7 @@ func _mostrar_progresso() -> void:
 	caixa_fases.add_theme_constant_override("separation", 26)
 	caixa_fases.anchor_left = 0.5; caixa_fases.anchor_right = 0.5
 	caixa_fases.anchor_top = 0.5; caixa_fases.anchor_bottom = 0.5
-	caixa_fases.offset_left = -700; caixa_fases.offset_right = 700
+	caixa_fases.offset_left = -840; caixa_fases.offset_right = 840
 	caixa_fases.offset_top = -168; caixa_fases.offset_bottom = 92
 	caixa_fases.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	add_child(caixa_fases)
@@ -75,7 +75,7 @@ func _cartao_fase(f: Dictionary) -> Button:
 	var pronta: bool = Fases.pronta(id)
 	var b := Button.new()
 	b.name = "Fase_" + id
-	b.custom_minimum_size = Vector2(400, 250)
+	b.custom_minimum_size = Vector2(400 if Fases.LISTA.size() <= 3 else 380, 250)
 	b.focus_mode = Control.FOCUS_ALL
 	b.clip_contents = true
 	var vb := VBoxContainer.new()
@@ -86,7 +86,11 @@ func _cartao_fase(f: Dictionary) -> Button:
 	b.add_child(vb)
 	var l0 := _rot("FASE %d" % int(f.num), 26, Color(0.98, 0.84, 0.45))
 	vb.add_child(l0)
-	var l1 := _rot(String(f.nome), 46, Color(1, 0.97, 0.86))
+	var longo: bool = String(f.nome).length() > 14
+	var l1 := _rot(String(f.nome), 36 if longo else 46, Color(1, 0.97, 0.86))
+	if longo:
+		l1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l1.custom_minimum_size = Vector2(350, 0)
 	vb.add_child(l1)
 	var info := Progresso.fase(id)
 	if not livre:
