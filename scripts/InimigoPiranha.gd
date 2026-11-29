@@ -10,6 +10,7 @@ class_name InimigoPiranha
 const AGUA_Y: float = 812.0
 const BOLHAS_DUR: float = 0.75
 const PULO_DUR: float = 1.2
+const ATIVA_DIST: float = 1500.0      # só pula (e faz barulho) com o Zeca perto da lagoa; longe, fica quieta embaixo d'água
 var fase_t: float = 0.0
 var estado: int = 0                   # 0 embaixo d'água, 1 bolhas (aviso), 2 no ar
 var base_x: float = 0.0
@@ -53,6 +54,12 @@ func _esconder() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	if estado != 2 and not _zeca_perto():
+		if estado == 1:
+			bolhas.emitting = false
+		estado = 0
+		fase_t = min(fase_t, 0.0)
+		return
 	fase_t += delta
 	match estado:
 		0:
@@ -87,6 +94,12 @@ func _physics_process(delta: float) -> void:
 			sprite.texture = quadros[2] if abs(u - 0.5) < 0.18 else (quadros[1] if u < 0.5 else quadros[0])
 			if y < AGUA_Y - 10.0:
 				_check_player_contact(delta)
+
+func _zeca_perto() -> bool:
+	var p = get_tree().get_first_node_in_group("player")
+	if p == null or not p.visible:
+		return false
+	return abs(p.global_position.x - base_x) < ATIVA_DIST
 
 func no_ar() -> bool:
 	return estado == 2

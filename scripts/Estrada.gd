@@ -233,6 +233,7 @@ func _montar_ui() -> void:
 	aviso_lbl = _rotulo("", 110 if cel else 96, Color(1, 0.93, 0.35), 16)
 	aviso_lbl.name = "Aviso"
 	aviso_lbl.visible = false
+	aviso_lbl.z_index = 50   # UI sempre por cima dos objetos da estrada (portal, árvores...)
 	add_child(aviso_lbl)
 	banner = _painel(Color(0.98, 0.93, 0.8, 0.95))
 	banner.name = "PlacaEstrada"
@@ -240,17 +241,20 @@ func _montar_ui() -> void:
 	banner_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	banner.add_child(banner_lbl)
 	banner.visible = false
+	banner.z_index = 50   # UI sempre por cima dos objetos da estrada (portal, árvores...)
 	add_child(banner)
-	dica = _painel(Color(0.27, 0.15, 0.06, 0.9))
+	dica = _painel(Color(0.27, 0.15, 0.06, 0.72))
 	dica.name = "DicaEstrada"
-	var dl := _rotulo("", 34 if cel else 30, Color(1, 0.96, 0.84), 6)
-	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# linhas já quebradas no texto (sem autowrap: com autowrap o painel ficava com a altura errada,
+	# um cartão escuro enorme cobrindo a estrada e o texto fora da tela)
+	var dl := _rotulo("", 28 if cel else 28, Color(1, 0.96, 0.84), 6)
 	if cel:
 		dl.text = "Botões: ◀ ▶ trocam de faixa • PULO: o Faísca pula\n▲ acelera • ▼ freia e dá ré (volte para pegar um tesouro!)"
 	else:
 		dl.text = "A/D ou setas: trocar de faixa • Espaço ou W: pular\nSeta para cima: acelera • Seta para baixo ou S: freia e dá ré"
 	dica.add_child(dl)
 	dica.visible = false
+	dica.z_index = 50   # UI sempre por cima dos objetos da estrada (portal, árvores...)
 	add_child(dica)
 	# barra de progresso: cidade de saída -> cidade de chegada
 	progresso_barra = Control.new()
@@ -316,6 +320,7 @@ func _montar_ui() -> void:
 	fade = ColorRect.new()
 	fade.color = Color(1.0, 0.95, 0.82, 0.0)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade.z_index = 60   # UI sempre por cima dos objetos da estrada (portal, árvores...)
 	add_child(fade)
 
 func _layout() -> void:
@@ -327,9 +332,7 @@ func _layout() -> void:
 	var bw: float = min(1000.0 if cel else 860.0, vp.x - 200.0)
 	banner_lbl.custom_minimum_size = Vector2(bw - 56, 0)
 	banner.reset_size()
-	dica.get_child(0).custom_minimum_size = Vector2(min(1200.0, vp.x - 160.0), 0)
-	dica.reset_size()
-	dica.position = Vector2((vp.x - dica.size.x) * 0.5, vp.y * 0.46)
+	_posicionar_dica()
 	var pw: float = 560.0
 	progresso_barra.position = Vector2(vp.x * 0.5 - pw * 0.5, 120.0 * (1.5 if cel else 1.0))
 	progresso_barra.size = Vector2(pw, 40)
@@ -349,6 +352,12 @@ func _layout() -> void:
 	botoes.pulo.position = Vector2(vp.x - btn - mb, y)
 	botoes.freio.position = Vector2(vp.x - btn * 2 - mb - 40, y)
 	botoes.acel.position = Vector2(vp.x - btn * 2 - mb - 40, y - btn - 50)
+
+# Dica dos controles: painel pequeno embaixo, entre os botões de toque, sem cobrir o Faísca nem o HUD
+func _posicionar_dica() -> void:
+	dica.size = Vector2.ZERO
+	dica.reset_size()
+	dica.position = Vector2((vp.x - dica.size.x) * 0.5, vp.y - dica.size.y - 30.0)
 
 func _x_faixa(f: int) -> float:
 	return (float(f) - 1.0) * FAIXA_DX
@@ -547,6 +556,8 @@ func _ui(delta: float) -> void:
 		dica_t -= delta
 		dica.modulate.a = clamp(dica_t, 0.0, 1.0)
 		dica.visible = dica_t > 0.0
+		if dica.visible:
+			_posicionar_dica()
 	if banner_t > 0.0:
 		banner_t -= delta
 		banner.modulate.a = clamp(banner_t * 2.0, 0.0, 1.0)
