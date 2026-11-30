@@ -301,7 +301,7 @@ func _physics_process(delta: float) -> void:
 	_check_slide_collisions(vy_before)
 
 	# Queda no rio ou abismo
-	if global_position.y > (fundo_queda_y if no_fundo else MAIN_QUEDA_Y):
+	if global_position.y > linha_de_queda():
 		respawn_fall()
 
 func _limitar_olhar_a_frente() -> void:
@@ -450,7 +450,13 @@ func ponto_de_arremesso() -> Vector2:
 	return global_position + Vector2(facing_direction * 50.0, -125.0 if is_mounted else -110.0) * k
 
 func linha_de_queda() -> float:
-	return fundo_queda_y if no_fundo else MAIN_QUEDA_Y
+	# a cena pode ter outra linha de queda por zona (ex.: subsolo da Fase 3: queda_y(p))
+	if no_fundo:
+		return fundo_queda_y
+	var cena := get_tree().current_scene if is_inside_tree() else null
+	if cena and cena.has_method("queda_y"):
+		return cena.queda_y(self)
+	return MAIN_QUEDA_Y
 
 func chapeu_voltou(c: Node) -> void:
 	if c == chapeu_voando:
@@ -861,6 +867,9 @@ func respawn_fall() -> void:
 		AudioManager.play_sfx("zurro")
 	VoiceLines.say("agua_cai", true)
 	var agua_y: float = (812.0 if not no_fundo else global_position.y)
+	var cena_q := get_tree().current_scene
+	if not no_fundo and cena_q and cena_q.has_method("agua_y"):
+		agua_y = cena_q.agua_y(self)
 	global_position.y = agua_y + 10.0 * k
 	_respingo(Vector2(global_position.x, agua_y), 1.5 if is_mounted else 1.0)
 	animated_sprite.visible = true

@@ -34,7 +34,7 @@ const LINES: Dictionary = {
 	"cris_cristais": "Olha esses cristais! Que riqueza é essa, hein?",
 	"cris_extremo_sul": "O extremo sul do Piauí! Que vista, Faísca!",
 	"cris_todos_tesouros": "Todos os tesouros de Cristalândia! Ô terra rica!",
-	# ---- Fase 3: Riacho Frio e Parnaguá (textos para aprovação; por enquanto só o balão) ----
+	# ---- Fase 3: Riacho Frio e Parnaguá (vozes gravadas em audio/voz/rf_*.ogg) ----
 	"rf_inicio": "Riacho Frio e Parnaguá, aqui vou eu!",
 	"rf_riacho": "Olha o Riacho Frio! Foi ele que deu o nome da cidade!",
 	"rf_festejo": "Chegou o festejo da padroeira! Nossa Senhora do Perpétuo Socorro!",
@@ -45,13 +45,22 @@ const LINES: Dictionary = {
 	"rf_piranha": "Piranha! Olha as bolhas: ela vai pular!",
 	"rf_peixe": "Peixe da lagoa! Que fartura!",
 	"rf_todos_tesouros": "Todos os tesouros de Riacho Frio e Parnaguá! Ô terra rica!",
+	# ---- Fase 3 ampliada (29/11/2026): ainda sem gravação -> só o balão ----
+	"rf_sao_benedito": "São Benedito! A festa dele aqui é em outubro!",
+	"rf_poco": "Faísca, espera aqui! Vou ver de onde vem essa água!",
+	"rf_subsolo": "Olha as camadas de rocha! A água fica guardada aqui dentro!",
+	"rf_volta_superficie": "Voltei pra cima! E olha o Riacho Frio aí!",
+	"rf_milho": "Milho verde! Do jeito que a festa junina gosta!",
+	"rf_marques": "Aqui nasceu o Marquês de Paranaguá!",
+	"rf_pescadores": "Bom dia, pescadores! A lagoa tá cheia de peixe!",
+	"rf_ilha": "Uma ilha no meio da lagoa! Olha quanto peixe, Faísca!",
 }
 # Falas genéricas que mudam de texto conforme a fase (o resto é igual em todas)
 const ALIAS_FASE: Dictionary = {
 	"fase2_cristalandia": {"inicio": "cris_inicio", "todos_tesouros": "cris_todos_tesouros"},
 	"fase3_riacho_frio": {"inicio": "rf_inicio", "todos_tesouros": "rf_todos_tesouros"},
 }
-const REPEAT_COOLDOWN: Dictionary = {"agua_cai": 30.0, "rapadura": 25.0, "volta_faisca": 15.0, "cris_buriti_doce": 40.0, "rf_peixe": 40.0}
+const REPEAT_COOLDOWN: Dictionary = {"agua_cai": 30.0, "rapadura": 25.0, "volta_faisca": 15.0, "cris_buriti_doce": 40.0, "rf_peixe": 40.0, "rf_milho": 40.0}
 
 var played: Dictionary = {}      # id -> tempo (s) da última vez
 var history: Array = []          # ids na ordem em que tocaram (usado nos testes)

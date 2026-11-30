@@ -53,8 +53,7 @@ const HISTORIAS: Dictionary = {
 		 "texto": "Bora juntar os tesouros dessa terra de cristais. Vamos embora, Faísca!",
 		 "audio": "res://audio/historia/cris_h4.ogg", "balao": Vector2(0.42, 0.14), "alvo": Vector2(0.3, 0.4)},
 	],
-	# Fase 3 — Riacho Frio e Parnaguá (textos do plano; voz ainda não gravada: por enquanto só o balão).
-	# Quando gravar: res://audio/historia/rf_h1..4.ogg
+	# Fase 3 — Riacho Frio e Parnaguá (textos do plano; vozes rf_h1..4 gravadas).
 	"riacho_frio": [
 		{"imagem": "res://historia/riacho_frio/card1.jpg", "quem": "zeca",
 		 "texto": "Cristalândia foi um brinco, Faísca! Agora a gente segue viagem: Riacho Frio fica logo ali na estrada.",

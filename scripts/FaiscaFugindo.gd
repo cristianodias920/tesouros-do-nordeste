@@ -304,7 +304,7 @@ func _chao_afrente() -> bool:
 func _linha_agua() -> float:
 	if zeca == null or not is_instance_valid(zeca):
 		return 99999.0
-	return zeca.fundo_queda_y if zeca.no_fundo else Player.MAIN_QUEDA_Y - 30.0
+	return zeca.fundo_queda_y if zeca.no_fundo else zeca.linha_de_queda() - 30.0
 
 func _zeca_pode_montar() -> bool:
 	if zeca.is_mounted or not zeca.visible or GameManager.is_level_ended:
