@@ -12,9 +12,14 @@ config_version=5
 
 config/name="Tesouros do Nordeste: Aventura no Piauí"
 config/description="Uma aventura pelo Nordeste brasileiro"
-run/main_scene="res://scenes/Splash.tscn"
+run/main_scene="res://scenes/Abertura.tscn"
 config/features=PackedStringArray("4.7")
-boot_splash/bg_color=Color(0.98, 0.94, 0.85, 1)
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/show_image=false
+boot_splash/image="res://sprites/editora/branco.png"
+boot_splash/fullsize=false
+boot_splash/use_filter=true
+config/icon="res://sprites/editora/icone_jogo.png"
 
 [autoload]
 
