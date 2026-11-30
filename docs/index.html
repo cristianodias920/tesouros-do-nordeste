@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #faf0d9;
+	background-color: #ffffff;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -93,7 +93,14 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <style>
-html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background-color: #F6B04A !important; overscroll-behavior: none; }
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background-color: #FFFFFF !important; overscroll-behavior: none; }
+#canvas { background-color: #FFFFFF; }
+#status { background-color: #FFFFFF !important; }
+#status-splash { display: none !important; }
+#status-progress { -webkit-appearance: none; appearance: none; border: none; height: 8px; border-radius: 4px; overflow: hidden; background-color: #E6EAF2; color: #1B2A4A; accent-color: #1B2A4A; }
+#status-progress::-webkit-progress-bar { background-color: #E6EAF2; border-radius: 4px; }
+#status-progress::-webkit-progress-value { background-color: #1B2A4A; border-radius: 4px; }
+#status-progress::-moz-progress-bar { background-color: #1B2A4A; border-radius: 4px; }
 #canvas { position: fixed !important; left: 0; top: 0; display: block; transform-origin: 0 0; touch-action: none; }
 </style>
 <script>
@@ -232,14 +239,14 @@ html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden;
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--false use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":67262764,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":67522256,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
