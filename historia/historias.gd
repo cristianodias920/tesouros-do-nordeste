@@ -13,18 +13,18 @@ extends RefCounted
 const HISTORIAS: Dictionary = {
 	# Fase 1 (nova coleção) — Sigefredo Pacheco (Opção A para pinturas rupestres)
 	"sigefredo": [
-		{"imagem": "res://sprites/sigefredo/sig_fundo_cidade.png", "quem": "zeca",
+		{"imagem": "res://historia/sigefredo/card1.jpg", "quem": "zeca",
 		 "texto": "Olha, Faísca, o Livro dos Tesouros abriu numa página nova! Vamos conhecer Sigefredo Pacheco, lá no Centro-Norte do Piauí.",
-		 "audio": "", "balao": Vector2(0.5, 0.22), "alvo": Vector2(0.35, 0.45)},
-		{"imagem": "res://sprites/sigefredo/sig_fundo_cidade.png", "quem": "zeca",
+		 "audio": "res://audio/historia/sp_h1.ogg", "balao": Vector2(0.66, 0.17), "alvo": Vector2(0.21, 0.28)},
+		{"imagem": "res://historia/sigefredo/card2.jpg", "quem": "zeca",
 		 "texto": "A cidade tá em festa! É o festejo de Nossa Senhora da Conceição, e hoje tem cavalgada do Dia do Vaqueiro!",
-		 "audio": "", "balao": Vector2(0.5, 0.22), "alvo": Vector2(0.55, 0.45)},
-		{"imagem": "res://sprites/sigefredo/sig_fundo_serra.png", "quem": "zeca",
+		 "audio": "res://audio/historia/sp_h2.ogg", "balao": Vector2(0.55, 0.84), "alvo": Vector2(0.22, 0.30)},
+		{"imagem": "res://historia/sigefredo/card3.jpg", "quem": "zeca",
 		 "texto": "O Piauí guarda pinturas bem antigas nas pedras. E mais adiante tem uma cachoeira enorme, a Pedra Negra!",
-		 "audio": "", "balao": Vector2(0.5, 0.22), "alvo": Vector2(0.45, 0.45)},
-		{"imagem": "res://sprites/sigefredo/sig_cachoeira_pedra_negra.png", "quem": "zeca",
+		 "audio": "res://audio/historia/sp_h3.ogg", "balao": Vector2(0.76, 0.84), "alvo": Vector2(0.16, 0.30)},
+		{"imagem": "res://historia/sigefredo/card4.jpg", "quem": "zeca",
 		 "texto": "Serras, pedras pintadas e água caindo lá do alto. Bora juntar os tesouros, Faísca!",
-		 "audio": "", "balao": Vector2(0.5, 0.20), "alvo": Vector2(0.50, 0.42)},
+		 "audio": "res://audio/historia/sp_h4.ogg", "balao": Vector2(0.72, 0.16), "alvo": Vector2(0.16, 0.28)},
 	],
 	"corrente": [
 		{"imagem": "res://historia/corrente/card1.jpg", "quem": "zeca",
