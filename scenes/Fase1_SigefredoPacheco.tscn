@@ -1,0 +1,1594 @@
+[gd_scene load_steps=88 format=3]
+
+[ext_resource type="Script" path="res://scripts/Fase1_Sigefredo.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://sprites/scenery_v2/ceu.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_fundo_cidade_suave.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_fundo_serra_suave.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_cachoeira_pedra_negra_suave.png" id="5_r"]
+[ext_resource type="PackedScene" path="res://scenes/Nuvem.tscn" id="6_r"]
+[ext_resource type="Texture2D" path="res://sprites/corrente/buriti.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://sprites/cristalandia/afloramento_pequeno.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://sprites/cristalandia/casas_esperanca.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_igreja_matriz.png" id="10_r"]
+[ext_resource type="Script" path="res://scripts/Bandeirolas.gd" id="11_r"]
+[ext_resource type="Script" path="res://scripts/BandaMusico.gd" id="12_r"]
+[ext_resource type="Texture2D" path="res://sprites/corrente/cavalgada.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://sprites/cristalandia/barraca_artesanato.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://sprites/cristalandia/barraca_doces.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_cras.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_chao_terra_alto.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://sprites/riacho_frio/amp/gado_pastando.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_canteiro_mudas.png" id="19_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_cajueiro_jovem.png" id="20_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_degraus_serra.png" id="21_r"]
+[ext_resource type="Texture2D" path="res://sprites/cristalandia/rocha.png" id="22_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_abrigo_pinturas.png" id="23_r"]
+[ext_resource type="Texture2D" path="res://sprites/cristalandia/afloramento_grande.png" id="24_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_escada_poco.png" id="25_r"]
+[ext_resource type="Script" path="res://scripts/PessoaAnimada.gd" id="26_r"]
+[ext_resource type="Texture2D" path="res://sprites/scenery_v2/agua_tile.png" id="27_r"]
+[ext_resource type="PackedScene" path="res://scenes/ChaoTerra.tscn" id="28_r"]
+[ext_resource type="Texture2D" path="res://sprites/scenery_v2/chao_tile.png" id="29_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_pedras_riacho.png" id="30_r"]
+[ext_resource type="PackedScene" path="res://scenes/PlataformaFlutuante.tscn" id="31_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_laje_molhada.png" id="32_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_mirante_serra.png" id="33_r"]
+[ext_resource type="PackedScene" path="res://scenes/Gema.tscn" id="34_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_caju.png" id="35_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_melancia.png" id="36_r"]
+[ext_resource type="Texture2D" path="res://sprites/riacho_frio/amp/milho.png" id="37_r"]
+[ext_resource type="Texture2D" path="res://sprites/items/ferradura.png" id="38_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_pedrinha_pintada.png" id="39_r"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_gotinha.png" id="40_r"]
+[ext_resource type="PackedScene" path="res://scenes/Caixote.tscn" id="41_r"]
+[ext_resource type="PackedScene" path="res://scenes/Faisca.tscn" id="42_r"]
+[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="43_r"]
+[ext_resource type="PackedScene" path="res://scenes/InimigoTatu.tscn" id="44_r"]
+[ext_resource type="PackedScene" path="res://scenes/InimigoVespa.tscn" id="45_r"]
+[ext_resource type="PackedScene" path="res://scenes/InimigoSeriema.tscn" id="46_r"]
+[ext_resource type="PackedScene" path="res://scenes/InimigoTeju.tscn" id="47_r"]
+[ext_resource type="PackedScene" path="res://scenes/CabraSaltitante.tscn" id="48_r"]
+[ext_resource type="PackedScene" path="res://scenes/PlacaInfo.tscn" id="49_r"]
+[ext_resource type="PackedScene" path="res://scenes/PlacaGrande.tscn" id="50_r"]
+[ext_resource type="PackedScene" path="res://scenes/VozGatilho.tscn" id="51_r"]
+[ext_resource type="PackedScene" path="res://scenes/Chegada.tscn" id="52_r"]
+[ext_resource type="Script" path="res://scripts/ZonaAgua.gd" id="53_r"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="54_r"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="55_r"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(540, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_2"]
+size = Vector2(400, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_3"]
+size = Vector2(120, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_4"]
+size = Vector2(180, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_5"]
+size = Vector2(160, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_6"]
+size = Vector2(380, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_7"]
+size = Vector2(220, 26)
+
+[sub_resource type="RectangleShape2D" id="Rect_8"]
+size = Vector2(220, 26)
+
+[sub_resource type="RectangleShape2D" id="Rect_9"]
+size = Vector2(220, 26)
+
+[sub_resource type="RectangleShape2D" id="Rect_10"]
+size = Vector2(1010, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_11"]
+size = Vector2(20, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_12"]
+size = Vector2(480, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_13"]
+size = Vector2(340, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_14"]
+size = Vector2(640, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_15"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_16"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_17"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_18"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_19"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_20"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_21"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_22"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_23"]
+size = Vector2(249.4, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_24"]
+size = Vector2(249.4, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_25"]
+size = Vector2(215, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_26"]
+size = Vector2(206.4, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_27"]
+size = Vector2(215, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_28"]
+size = Vector2(420, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_29"]
+size = Vector2(40, 4000)
+
+[sub_resource type="RectangleShape2D" id="Rect_30"]
+size = Vector2(15040, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_31"]
+size = Vector2(2020, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_32"]
+size = Vector2(1940, 160)
+
+[node name="Fase1_SigefredoPacheco" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="ParallaxCeu" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxCeu"]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0, -240)
+
+[node name="ParallaxCidade" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.28, 0.1)
+repeat_size = Vector2(2336.4, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxCidade"]
+texture = ExtResource("3_r")
+centered = false
+position = Vector2(0, -140)
+scale = Vector2(1.18, 1.48)
+
+[node name="ParallaxSerra" type="Parallax2D" parent="."]
+z_index = -19
+scroll_scale = Vector2(0.28, 0.1)
+repeat_size = Vector2(2336.4, 0)
+repeat_times = 5
+modulate = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxSerra"]
+texture = ExtResource("4_r")
+centered = false
+position = Vector2(0, -140)
+scale = Vector2(1.18, 1.48)
+
+[node name="CachoeiraFundo" type="Sprite2D" parent="."]
+z_index = -18
+texture = ExtResource("5_r")
+centered = false
+position = Vector2(13500, 40)
+scale = Vector2(1.52, 1.32)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Nuvens" type="Node2D" parent="."]
+z_index = -15
+
+[node name="Nuvem1" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(900, 90)
+
+[node name="Nuvem2" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(2600, 70)
+
+[node name="Nuvem3" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(4800, 110)
+
+[node name="Nuvem4" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(7200, 90)
+
+[node name="Nuvem5" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(9600, 50)
+
+[node name="Nuvem6" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(11800, 80)
+
+[node name="Nuvem7" parent="Nuvens" instance=ExtResource("6_r")]
+position = Vector2(14600, 60)
+
+[node name="Decoracao" type="Node2D" parent="."]
+
+[node name="Prop1" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("7_r")
+centered = false
+z_index = -6
+position = Vector2(85.1, 430)
+scale = Vector2(0.4737, 0.4737)
+
+[node name="Prop2" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("8_r")
+centered = false
+z_index = -5
+position = Vector2(884.3, 655)
+scale = Vector2(0.4909, 0.4909)
+
+[node name="Prop3" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("9_r")
+centered = false
+z_index = -6
+position = Vector2(1067.6, 493)
+scale = Vector2(1.5775, 1.5775)
+
+[node name="IgrejaMatriz" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("10_r")
+centered = false
+z_index = -5
+position = Vector2(2023.6, 172)
+scale = Vector2(0.8158, 0.8158)
+
+[node name="Bandeirolas1" type="Node2D" parent="Decoracao"]
+position = Vector2(2020, 420)
+script = ExtResource("11_r")
+largura = 440
+barriga = 46
+cores = PackedColorArray(0.95, 0.28, 0.22, 1, 0.98, 0.82, 0.20, 1, 0.18, 0.58, 0.88, 1, 0.22, 0.68, 0.36, 1)
+z_index = -3
+
+[node name="Bandeirolas2" type="Node2D" parent="Decoracao"]
+position = Vector2(2880, 420)
+script = ExtResource("11_r")
+largura = 460
+barriga = 46
+cores = PackedColorArray(0.95, 0.28, 0.22, 1, 0.98, 0.82, 0.20, 1, 0.18, 0.58, 0.88, 1, 0.22, 0.68, 0.36, 1)
+z_index = -3
+
+[node name="Bandeirolas3" type="Node2D" parent="Decoracao"]
+position = Vector2(3920, 420)
+script = ExtResource("11_r")
+largura = 520
+barriga = 46
+cores = PackedColorArray(0.95, 0.28, 0.22, 1, 0.98, 0.82, 0.20, 1, 0.18, 0.58, 0.88, 1, 0.22, 0.68, 0.36, 1)
+z_index = -3
+
+[node name="Bandeirolas4" type="Node2D" parent="Decoracao"]
+position = Vector2(5580, 420)
+script = ExtResource("11_r")
+largura = 540
+barriga = 46
+cores = PackedColorArray(0.95, 0.28, 0.22, 1, 0.98, 0.82, 0.20, 1, 0.18, 0.58, 0.88, 1, 0.22, 0.68, 0.36, 1)
+z_index = -3
+
+[node name="Banda" type="Node2D" parent="Decoracao"]
+position = Vector2(3920, 780)
+z_index = -3
+
+[node name="Sanfoneiro" type="Sprite2D" parent="Decoracao/Banda"]
+position = Vector2(0, 0)
+scale = Vector2(0.571, 0.571)
+script = ExtResource("12_r")
+nome = "sanfoneiro"
+batidas_por_ciclo = 2.0
+deslocamento = 0.0
+
+[node name="Zabumbeiro" type="Sprite2D" parent="Decoracao/Banda"]
+position = Vector2(100, 0)
+scale = Vector2(0.571, 0.571)
+script = ExtResource("12_r")
+nome = "zabumbeiro"
+batidas_por_ciclo = 2.0
+deslocamento = 0.5
+
+[node name="Triangulo" type="Sprite2D" parent="Decoracao/Banda"]
+position = Vector2(190, 0)
+scale = Vector2(0.571, 0.571)
+script = ExtResource("12_r")
+nome = "triangulo"
+batidas_por_ciclo = 1.0
+deslocamento = 0.25
+
+[node name="Cavalgada" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("13_r")
+centered = false
+z_index = -4
+position = Vector2(4039.2, 523)
+scale = Vector2(0.565, 0.565)
+
+[node name="Prop4" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("14_r")
+centered = false
+z_index = -5
+position = Vector2(4512.2, 556)
+scale = Vector2(0.7492, 0.7492)
+
+[node name="Prop5" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("15_r")
+centered = false
+z_index = -5
+position = Vector2(4666.9, 561)
+scale = Vector2(0.7235, 0.7235)
+
+[node name="CRAS" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("16_r")
+centered = false
+z_index = -5
+position = Vector2(5592.7, 353.2)
+scale = Vector2(0.6993, 0.6993)
+
+[node name="PlacaCRAS" type="Label" parent="Decoracao/CRAS"]
+offset_left = 358
+offset_top = 111
+offset_right = 637
+offset_bottom = 197
+text = "CRAS\nCasa da Comunidade"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.24, 0.42, 1)
+theme_override_colors/font_outline_color = Color(1, 0.98, 0.90, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 27
+
+[node name="CalcadaCRAS" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("17_r")
+centered = false
+z_index = -6
+position = Vector2(5592.7, 716)
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(0, 0, 1309, 400)
+
+[node name="Prop6" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("18_r")
+centered = false
+z_index = -5
+position = Vector2(6867.3, 585)
+scale = Vector2(0.7428, 0.7428)
+
+[node name="Prop7" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("8_r")
+centered = false
+z_index = -5
+position = Vector2(7406.3, 660)
+scale = Vector2(0.4727, 0.4727)
+
+[node name="CanteiroMudas1" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("19_r")
+centered = false
+z_index = -4
+position = Vector2(7833.9, 653)
+scale = Vector2(0.6959, 0.6959)
+
+[node name="Cajueiro1" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("20_r")
+centered = false
+z_index = -5
+position = Vector2(8017.6, 535)
+scale = Vector2(0.9075, 0.9075)
+
+[node name="Cajueiro2" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("20_r")
+centered = false
+z_index = -5
+position = Vector2(8234.5, 560)
+scale = Vector2(0.8185, 0.8185)
+flip_h = true
+
+[node name="DegrausSerra1" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("21_r")
+centered = false
+z_index = -3
+position = Vector2(8356.7, 587)
+scale = Vector2(0.7537, 0.7537)
+
+[node name="Prop8" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("8_r")
+centered = false
+z_index = -5
+position = Vector2(8688.4, 515)
+scale = Vector2(0.4545, 0.4545)
+
+[node name="Prop9" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("22_r")
+centered = false
+z_index = -5
+position = Vector2(10462.6, 520)
+scale = Vector2(0.5106, 0.5106)
+
+[node name="AbrigoPinturas" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("23_r")
+centered = false
+z_index = -4
+position = Vector2(11380, 16.6)
+scale = Vector2(0.9667, 0.9667)
+
+[node name="LuzAbrigo" type="Polygon2D" parent="Decoracao"]
+z_index = -3
+color = Color(1.0, 0.94, 0.72, 0.14)
+polygon = PackedVector2Array(11520, 120, 11880, 120, 12180, 630, 11640, 630)
+
+[node name="Prop10" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("24_r")
+centered = false
+z_index = -5
+position = Vector2(12574.7, 470)
+scale = Vector2(0.4427, 0.4427)
+
+[node name="Prop11" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("20_r")
+centered = false
+z_index = -5
+position = Vector2(12744.2, 530)
+scale = Vector2(0.9253, 0.9253)
+
+[node name="Prop12" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("20_r")
+centered = false
+z_index = -5
+position = Vector2(13217.4, 520)
+scale = Vector2(0.9609, 0.9609)
+flip_h = true
+
+[node name="DegrausBemBom" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("21_r")
+centered = false
+z_index = -3
+position = Vector2(13675.1, 597)
+scale = Vector2(0.7169, 0.7169)
+
+[node name="ParedaoEsqPoco" type="Polygon2D" parent="Decoracao"]
+z_index = -3
+color = Color(0.22, 0.18, 0.16, 1)
+polygon = PackedVector2Array(13780, 660, 14325, 660, 14355, 1340, 13780, 1340)
+
+[node name="ParedaoDirPoco" type="Polygon2D" parent="Decoracao"]
+z_index = -3
+color = Color(0.22, 0.18, 0.16, 1)
+polygon = PackedVector2Array(15880, 660, 16400, 660, 16400, 1340, 15850, 1340)
+
+[node name="EscadaPoco" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("25_r")
+centered = false
+z_index = -2
+position = Vector2(14237.2, 621)
+scale = Vector2(1.208, 1.208)
+
+[node name="Prop13" type="Sprite2D" parent="Decoracao"]
+texture = ExtResource("20_r")
+centered = false
+z_index = -5
+position = Vector2(16314.3, 395)
+scale = Vector2(0.8719, 0.8719)
+
+[node name="Pessoas" type="Node2D" parent="."]
+
+[node name="Pessoa1" type="Sprite2D" parent="Pessoas"]
+script = ExtResource("26_r")
+position = Vector2(3800, 780)
+pasta = "res://sprites/riacho_frio/amp/"
+nome = "casal_forro"
+altura = 195
+fps = 4
+z_index = -2
+
+[node name="Pessoa2" type="Sprite2D" parent="Pessoas"]
+script = ExtResource("26_r")
+position = Vector2(4500, 780)
+pasta = "res://sprites/riacho_frio/amp/"
+nome = "morador_c"
+altura = 195
+fps = 3.2
+z_index = -2
+fase = 0.3
+olha_esquerda = true
+
+[node name="Pessoa3" type="Sprite2D" parent="Pessoas"]
+script = ExtResource("26_r")
+position = Vector2(5620, 736)
+pasta = "res://sprites/sigefredo/"
+nome = "sig_crianca_oficina"
+altura = 154
+fps = 3.4
+z_index = -2
+
+[node name="Pessoa4" type="Sprite2D" parent="Pessoas"]
+script = ExtResource("26_r")
+position = Vector2(5910, 736)
+pasta = "res://sprites/sigefredo/"
+nome = "sig_assistente_social"
+altura = 171.6
+fps = 3
+z_index = -2
+fase = 0.25
+
+[node name="Pessoa5" type="Sprite2D" parent="Pessoas"]
+script = ExtResource("26_r")
+position = Vector2(6170, 736)
+pasta = "res://sprites/sigefredo/"
+nome = "sig_idosa_banco"
+altura = 154
+fps = 2.8
+z_index = -2
+fase = 0.5
+olha_esquerda = true
+
+[node name="AguaVisual" type="Node2D" parent="."]
+z_index = -1
+
+[node name="RiachoFurnas1" type="Sprite2D" parent="AguaVisual"]
+position = Vector2(8920, 808)
+texture = ExtResource("27_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 500, 340)
+
+[node name="RiachoFurnas2" type="Sprite2D" parent="AguaVisual"]
+position = Vector2(9520, 808)
+texture = ExtResource("27_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 500, 340)
+
+[node name="RiachoFurnas3" type="Sprite2D" parent="AguaVisual"]
+position = Vector2(10100, 808)
+texture = ExtResource("27_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 380, 340)
+
+[node name="PocoCachoeiraAgua" type="Sprite2D" parent="AguaVisual"]
+position = Vector2(14260, 1020)
+texture = ExtResource("27_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1700, 320)
+modulate = Color(0.75, 0.98, 1.0, 0.92)
+
+[node name="Terreno" type="Node2D" parent="."]
+
+[node name="Chao1" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(-600, 780)
+
+[node name="Chao2" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(480, 780)
+
+[node name="Chao3" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(1560, 780)
+
+[node name="Chao4" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(2640, 780)
+
+[node name="Chao5" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(3720, 780)
+
+[node name="Chao6" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(4800, 780)
+
+[node name="Chao7" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(5880, 780)
+
+[node name="Chao8" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(6960, 780)
+
+[node name="Chao9" type="StaticBody2D" parent="Terreno"]
+position = Vector2(8040, 780)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/Chao9"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 1080, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Chao9"]
+position = Vector2(270, 200)
+shape = SubResource("Rect_1")
+
+[node name="SerraEntrada1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(8520, 630)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/SerraEntrada1"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 800, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/SerraEntrada1"]
+position = Vector2(200, 200)
+shape = SubResource("Rect_2")
+
+[node name="MargemBaixa1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(8840, 780)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/MargemBaixa1"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 240, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/MargemBaixa1"]
+position = Vector2(60, 200)
+shape = SubResource("Rect_3")
+
+[node name="MargemBaixa2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(9380, 780)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/MargemBaixa2"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 360, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/MargemBaixa2"]
+position = Vector2(90, 200)
+shape = SubResource("Rect_4")
+
+[node name="MargemBaixa3" type="StaticBody2D" parent="Terreno"]
+position = Vector2(9980, 780)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/MargemBaixa3"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 320, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/MargemBaixa3"]
+position = Vector2(80, 200)
+shape = SubResource("Rect_5")
+
+[node name="MargemBaixa4" type="StaticBody2D" parent="Terreno"]
+position = Vector2(10440, 780)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/MargemBaixa4"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 760, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/MargemBaixa4"]
+position = Vector2(190, 200)
+shape = SubResource("Rect_6")
+
+[node name="PedrasRiacho1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(9170, 804)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/PedrasRiacho1"]
+texture = ExtResource("30_r")
+centered = false
+position = Vector2(-130, -36.7033)
+scale = Vector2(0.8667, 0.8667)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/PedrasRiacho1"]
+position = Vector2(0, 6)
+shape = SubResource("Rect_7")
+one_way_collision = true
+
+[node name="PedrasRiacho2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(9770, 804)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/PedrasRiacho2"]
+texture = ExtResource("30_r")
+centered = false
+position = Vector2(-130, -36.7033)
+scale = Vector2(0.8667, 0.8667)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/PedrasRiacho2"]
+position = Vector2(0, 6)
+shape = SubResource("Rect_8")
+one_way_collision = true
+
+[node name="PedrasRiacho3" type="StaticBody2D" parent="Terreno"]
+position = Vector2(10290, 804)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/PedrasRiacho3"]
+texture = ExtResource("30_r")
+centered = false
+position = Vector2(-130, -36.7033)
+scale = Vector2(0.8667, 0.8667)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/PedrasRiacho3"]
+position = Vector2(0, 6)
+shape = SubResource("Rect_9")
+one_way_collision = true
+
+[node name="AbrigoChao1" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(10760, 630)
+
+[node name="AbrigoChao2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(11840, 630)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/AbrigoChao2"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 2020, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/AbrigoChao2"]
+position = Vector2(505, 200)
+shape = SubResource("Rect_10")
+
+[node name="DegrauVolta1" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(10500, 695)
+
+[node name="BemBom1" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(12800, 780)
+
+[node name="BemBom2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(13880, 780)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/BemBom2"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 40, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/BemBom2"]
+position = Vector2(10, 200)
+shape = SubResource("Rect_11")
+
+[node name="TopoCachoeiraEsq1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(13840, 630)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/TopoCachoeiraEsq1"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 960, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/TopoCachoeiraEsq1"]
+position = Vector2(240, 200)
+shape = SubResource("Rect_12")
+
+[node name="BaseEscada1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14580, 1000)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/BaseEscada1"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 680, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/BaseEscada1"]
+position = Vector2(170, 200)
+shape = SubResource("Rect_13")
+
+[node name="TopoCachoeiraDir1" parent="Terreno" instance=ExtResource("28_r")]
+position = Vector2(15880, 630)
+
+[node name="TopoCachoeiraDir2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(16960, 630)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/TopoCachoeiraDir2"]
+position = Vector2(0, -42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_r")
+centered = false
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 1280, 970)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/TopoCachoeiraDir2"]
+position = Vector2(320, 200)
+shape = SubResource("Rect_14")
+
+[node name="TerraParedaoEsq" type="Sprite2D" parent="Terreno"]
+texture = ExtResource("17_r")
+centered = false
+z_index = -2
+position = Vector2(13840, 588)
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(0, 0, 1030, 1624)
+
+[node name="TerraParedaoDir" type="Sprite2D" parent="Terreno"]
+texture = ExtResource("17_r")
+centered = false
+z_index = -2
+position = Vector2(15880, 588)
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(0, 0, 1040, 1624)
+
+[node name="DegrauEscada1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14310, 655)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada1"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_15")
+one_way_collision = true
+
+[node name="DegrauEscada2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14364, 701)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada2"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_16")
+one_way_collision = true
+
+[node name="DegrauEscada3" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14418, 747)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada3"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_17")
+one_way_collision = true
+
+[node name="DegrauEscada4" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14472, 793)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada4"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_18")
+one_way_collision = true
+
+[node name="DegrauEscada5" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14526, 839)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada5"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_19")
+one_way_collision = true
+
+[node name="DegrauEscada6" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14580, 885)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada6"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_20")
+one_way_collision = true
+
+[node name="DegrauEscada7" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14634, 931)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada7"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_21")
+one_way_collision = true
+
+[node name="DegrauEscada8" type="StaticBody2D" parent="Terreno"]
+position = Vector2(14688, 977)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/DegrauEscada8"]
+position = Vector2(0, 8)
+shape = SubResource("Rect_22")
+one_way_collision = true
+
+[node name="LajeMolhada1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(15090, 995)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/LajeMolhada1"]
+texture = ExtResource("32_r")
+centered = false
+position = Vector2(-145, -14.2986)
+scale = Vector2(0.8056, 0.8056)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/LajeMolhada1"]
+position = Vector2(0, 10)
+shape = SubResource("Rect_23")
+one_way_collision = true
+
+[node name="LajeMolhada2" type="StaticBody2D" parent="Terreno"]
+position = Vector2(15420, 995)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/LajeMolhada2"]
+texture = ExtResource("32_r")
+centered = false
+position = Vector2(-145, -14.2986)
+scale = Vector2(0.8056, 0.8056)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/LajeMolhada2"]
+position = Vector2(0, 10)
+shape = SubResource("Rect_24")
+one_way_collision = true
+
+[node name="LajeMolhada3" type="StaticBody2D" parent="Terreno"]
+position = Vector2(15680, 900)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/LajeMolhada3"]
+texture = ExtResource("32_r")
+centered = false
+position = Vector2(-125, -12.3264)
+scale = Vector2(0.6944, 0.6944)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/LajeMolhada3"]
+position = Vector2(0, 10)
+shape = SubResource("Rect_25")
+one_way_collision = true
+
+[node name="LajeMolhada4" type="StaticBody2D" parent="Terreno"]
+position = Vector2(15460, 790)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/LajeMolhada4"]
+texture = ExtResource("32_r")
+centered = false
+position = Vector2(-120, -11.8333)
+scale = Vector2(0.6667, 0.6667)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/LajeMolhada4"]
+position = Vector2(0, 10)
+shape = SubResource("Rect_26")
+one_way_collision = true
+
+[node name="LajeMolhada5" type="StaticBody2D" parent="Terreno"]
+position = Vector2(15720, 700)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/LajeMolhada5"]
+texture = ExtResource("32_r")
+centered = false
+position = Vector2(-125, -12.3264)
+scale = Vector2(0.6944, 0.6944)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/LajeMolhada5"]
+position = Vector2(0, 10)
+shape = SubResource("Rect_27")
+one_way_collision = true
+
+[node name="PlatTut1" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(1040, 600)
+
+[node name="Telhado1" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(3880, 560)
+
+[node name="Telhado2" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(3980, 430)
+
+[node name="Telhado3" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(4030, 340)
+
+[node name="PlatSubida1" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(8390, 695)
+
+[node name="LajeSerra1" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(8900, 500)
+
+[node name="LajeSerra2" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(8960, 420)
+
+[node name="LajeSerra3" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(10020, 440)
+
+[node name="LajeSerra4" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(10360, 520)
+
+[node name="MiranteSerra1" type="StaticBody2D" parent="Terreno"]
+position = Vector2(9620, 340)
+collision_layer = 1
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Terreno/MiranteSerra1"]
+texture = ExtResource("33_r")
+centered = false
+position = Vector2(-280, -134.456)
+scale = Vector2(0.9333, 0.9333)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/MiranteSerra1"]
+position = Vector2(15, 38)
+shape = SubResource("Rect_28")
+one_way_collision = true
+
+[node name="PrateleiraAbrigo1" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(11420, 480)
+
+[node name="PrateleiraAbrigo2" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(11660, 350)
+
+[node name="PrateleiraAbrigo3" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(11940, 240)
+
+[node name="PrateleiraAbrigo4" parent="Terreno" instance=ExtResource("31_r")]
+position = Vector2(12340, 360)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ParedeEsq" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-20, 400)
+shape = SubResource("Rect_29")
+
+[node name="ParedeDir" type="CollisionShape2D" parent="Limites"]
+position = Vector2(17020, 400)
+shape = SubResource("Rect_29")
+
+[node name="Tesouros" type="Node2D" parent="."]
+
+[node name="Gema1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(880, 700)
+
+[node name="Gema2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(1100, 520)
+
+[node name="Gema3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(1200, 520)
+
+[node name="Gema4" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(1500, 700)
+
+[node name="Gema5" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(2160, 700)
+
+[node name="Gema6" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(2720, 700)
+
+[node name="Gema7" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(3980, 480)
+
+[node name="Gema8" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(4090, 350)
+
+[node name="Gema9" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(4140, 260)
+
+[node name="Gema10" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(4240, 300)
+
+[node name="Gema11" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(5760, 700)
+
+[node name="Gema12" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(6900, 700)
+
+[node name="Gema13" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(7240, 700)
+
+[node name="Gema14" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(7580, 700)
+
+[node name="Gema15" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(8480, 610)
+
+[node name="Gema16" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9000, 420)
+
+[node name="Gema17" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9300, 340)
+
+[node name="Gema18" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9540, 260)
+
+[node name="Gema19" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9700, 260)
+
+[node name="Gema20" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(10120, 360)
+
+[node name="Gema21" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(10460, 440)
+
+[node name="Gema22" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9170, 700)
+
+[node name="Gema23" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9770, 700)
+
+[node name="Gema24" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(10290, 700)
+
+[node name="Gema25" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(11520, 400)
+
+[node name="Gema26" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(11760, 270)
+
+[node name="Gema27" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(12440, 280)
+
+[node name="Gema28" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(11820, 550)
+
+[node name="Gema29" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(12120, 550)
+
+[node name="Gema30" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(13020, 700)
+
+[node name="Gema31" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(13320, 700)
+
+[node name="Gema32" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(13680, 700)
+
+[node name="Gema33" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(14450, 730)
+
+[node name="Gema34" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(15580, 720)
+
+[node name="Gema35" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(16340, 550)
+
+[node name="Gema36" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(16540, 550)
+
+[node name="Caju1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(1400, 700)
+textura = ExtResource("35_r")
+nome = "Caju"
+
+[node name="Caju2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(8020, 680)
+textura = ExtResource("35_r")
+nome = "Caju"
+
+[node name="Caju3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(8190, 620)
+textura = ExtResource("35_r")
+nome = "Caju"
+
+[node name="Caju4" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(8350, 650)
+textura = ExtResource("35_r")
+nome = "Caju"
+
+[node name="Caju5" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(12920, 640)
+textura = ExtResource("35_r")
+nome = "Caju"
+
+[node name="Caju6" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(16440, 540)
+textura = ExtResource("35_r")
+nome = "Caju"
+
+[node name="Melancia1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(7080, 700)
+textura = ExtResource("36_r")
+nome = "Melancia"
+
+[node name="Melancia2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(7400, 700)
+textura = ExtResource("36_r")
+nome = "Melancia"
+
+[node name="Melancia3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9040, 700)
+textura = ExtResource("36_r")
+nome = "Melancia"
+
+[node name="Melancia4" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9880, 700)
+textura = ExtResource("36_r")
+nome = "Melancia"
+
+[node name="Melancia5" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(13220, 700)
+textura = ExtResource("36_r")
+nome = "Melancia"
+
+[node name="Milho1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(6820, 700)
+textura = ExtResource("37_r")
+nome = "Milho verde"
+
+[node name="Milho2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(9470, 700)
+textura = ExtResource("37_r")
+nome = "Milho verde"
+
+[node name="Milho3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(10520, 700)
+textura = ExtResource("37_r")
+nome = "Milho verde"
+
+[node name="Ferradura1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(4260, 700)
+textura = ExtResource("38_r")
+nome = "Ferradura"
+
+[node name="Ferradura2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(4460, 700)
+textura = ExtResource("38_r")
+nome = "Ferradura"
+
+[node name="Ferradura3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(4140, 200)
+textura = ExtResource("38_r")
+nome = "Ferradura"
+
+[node name="PedrinhaPintada1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(11940, 165)
+textura = ExtResource("39_r")
+nome = "Pedrinha pintada"
+
+[node name="PedrinhaPintada2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(12060, 165)
+textura = ExtResource("39_r")
+nome = "Pedrinha pintada"
+
+[node name="PedrinhaPintada3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(12180, 165)
+textura = ExtResource("39_r")
+nome = "Pedrinha pintada"
+
+[node name="PedrinhaPintada4" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(11970, 540)
+textura = ExtResource("39_r")
+nome = "Pedrinha pintada"
+
+[node name="Gotinha1" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(14820, 920)
+textura = ExtResource("40_r")
+nome = "Gotinha da cachoeira"
+
+[node name="Gotinha2" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(15090, 915)
+textura = ExtResource("40_r")
+nome = "Gotinha da cachoeira"
+
+[node name="Gotinha3" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(15420, 915)
+textura = ExtResource("40_r")
+nome = "Gotinha da cachoeira"
+
+[node name="Gotinha4" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(15680, 820)
+textura = ExtResource("40_r")
+nome = "Gotinha da cachoeira"
+
+[node name="Gotinha5" parent="Tesouros" instance=ExtResource("34_r")]
+position = Vector2(15720, 620)
+textura = ExtResource("40_r")
+nome = "Gotinha da cachoeira"
+
+[node name="Caixotes" type="Node2D" parent="."]
+
+[node name="Caixote1" parent="Caixotes" instance=ExtResource("41_r")]
+position = Vector2(1520, 490)
+content_type = "gema"
+
+[node name="Caixote2" parent="Caixotes" instance=ExtResource("41_r")]
+position = Vector2(6940, 490)
+content_type = "cajuina"
+
+[node name="Caixote3" parent="Caixotes" instance=ExtResource("41_r")]
+position = Vector2(8760, 340)
+content_type = "gema"
+
+[node name="Caixote4" parent="Caixotes" instance=ExtResource("41_r")]
+position = Vector2(10780, 340)
+content_type = "rapadura"
+
+[node name="Caixote5" parent="Caixotes" instance=ExtResource("41_r")]
+position = Vector2(13460, 490)
+content_type = "cajuina"
+
+[node name="Faisca" parent="." instance=ExtResource("42_r")]
+position = Vector2(660, 780)
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" parent="Checkpoints" instance=ExtResource("43_r")]
+position = Vector2(6340, 780)
+
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("43_r")]
+position = Vector2(10840, 630)
+
+[node name="Checkpoint3" parent="Checkpoints" instance=ExtResource("43_r")]
+position = Vector2(13940, 630)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="Tatu1" parent="Inimigos" instance=ExtResource("44_r")]
+position = Vector2(1480, 780)
+patrol_distance = 110
+
+[node name="Vespa1" parent="Inimigos" instance=ExtResource("45_r")]
+position = Vector2(8160, 560)
+patrol_range = 120
+
+[node name="Seriema1" parent="Inimigos" instance=ExtResource("46_r")]
+position = Vector2(8760, 630)
+patrol_distance = 100
+
+[node name="Teju1" parent="Inimigos" instance=ExtResource("47_r")]
+position = Vector2(9480, 780)
+patrol_distance = 90
+
+[node name="Tatu2" parent="Inimigos" instance=ExtResource("44_r")]
+position = Vector2(11020, 630)
+patrol_distance = 90
+
+[node name="Seriema2" parent="Inimigos" instance=ExtResource("46_r")]
+position = Vector2(12540, 630)
+patrol_distance = 110
+
+[node name="Teju2" parent="Inimigos" instance=ExtResource("47_r")]
+position = Vector2(13260, 780)
+patrol_distance = 120
+
+[node name="Cabra1" parent="Inimigos" instance=ExtResource("48_r")]
+position = Vector2(7020, 780)
+patrol_distance = 180
+
+[node name="Cabra2" parent="Inimigos" instance=ExtResource("48_r")]
+position = Vector2(7420, 780)
+patrol_distance = 170
+
+[node name="Placas" type="Node2D" parent="."]
+z_index = -1
+
+[node name="PlacaBemVindo" parent="Placas" instance=ExtResource("49_r")]
+position = Vector2(420, 780)
+texto = "Bem-vindo a Sigefredo Pacheco!"
+
+[node name="PlacaHistoria" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(1860, 780)
+titulo = "Nossa história"
+texto = "Antes, este povoado se chamava Conceição. Depois recebeu o nome de Sigefredo Pacheco, médico e político nascido em Campo Maior."
+largura = 580
+altura = 325
+
+[node name="PlacaAniversario" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(2700, 780)
+titulo = "Aniversário"
+texto = "Sigefredo Pacheco foi desmembrado de Campo Maior. A cidade festeja seu aniversário em 29 de abril."
+largura = 520
+altura = 290
+
+[node name="PlacaPadroeira" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(3500, 780)
+titulo = "Padroeira"
+texto = "A padroeira de Sigefredo Pacheco é Nossa Senhora da Conceição. Os festejos dela acontecem no fim do ano."
+largura = 520
+altura = 295
+
+[node name="PlacaVaqueiro" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(4660, 780)
+titulo = "Dia do Vaqueiro"
+texto = "Nos festejos da padroeira tem o Dia do Vaqueiro, com cavalgada pelas ruas da cidade."
+largura = 500
+altura = 280
+
+[node name="PlacaCRASInfo" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(5340, 780)
+titulo = "CRAS"
+texto = "CRAS – Centro de Referência de Assistência Social. Aqui as famílias encontram acolhimento, orientação e o Serviço de Convivência, com oficinas e atividades para todas as idades."
+largura = 600
+altura = 360
+
+[node name="PlacaProducao" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(6660, 780)
+titulo = "Terra que produz"
+texto = "Em Sigefredo Pacheco se cria muito bode, ovelha, galinha e boi, e se planta milho, melancia, mandioca e feijão."
+largura = 560
+altura = 300
+
+[node name="PlacaCaju" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(7740, 780)
+titulo = "Caju"
+texto = "A Prefeitura entregou 3 mil mudas de caju anão para os produtores da agricultura familiar."
+largura = 500
+altura = 275
+
+[node name="PlacaPinturas" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(11090, 630)
+titulo = "Pinturas nas pedras"
+texto = "Povos antigos deixaram pinturas nas pedras do Piauí. Elas são um tesouro que a gente respeita e preserva."
+largura = 520
+altura = 300
+
+[node name="PlacaNatureza" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(13095, 780)
+titulo = "Cuidar da natureza"
+texto = "Sigefredo Pacheco recebeu o Selo A do ICMS Ecológico, prêmio para cidades que cuidam bem do meio ambiente."
+largura = 400
+altura = 415
+
+[node name="PlacaPedraNegra" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(13585, 780)
+titulo = "Pedra Negra"
+texto = "A Cachoeira da Pedra Negra fica no povoado Bem Bom. Ela tem três quedas d'água de uns 20 metros e um grande poço."
+largura = 400
+altura = 455
+
+[node name="PlacaGuia" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(14080, 630)
+titulo = "Guia"
+texto = "A Cachoeira da Pedra Negra está no Guia Cachoeiras do Piauí."
+largura = 440
+altura = 250
+
+[node name="PlacaAgua" parent="Placas" instance=ExtResource("50_r")]
+position = Vector2(16140, 630)
+titulo = "De onde vem a água"
+texto = "A cachoeira recebe águas de uma barragem no rio Jenipapo, que alimenta o riacho das Furnas."
+largura = 540
+altura = 290
+
+[node name="DicaTutorial" type="Label" parent="Placas"]
+offset_left = 120.0
+offset_top = 340.0
+offset_right = 1220.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.11, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FalasZeca" type="Node2D" parent="."]
+
+[node name="Voz_sp_inicio" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(300, 780)
+fala = "sp_inicio"
+
+[node name="Voz_sp_igreja" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(2220, 780)
+fala = "sp_igreja"
+
+[node name="Voz_sp_cavalgada" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(4180, 780)
+fala = "sp_cavalgada"
+
+[node name="Voz_sp_cras" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(5600, 780)
+fala = "sp_cras"
+
+[node name="Voz_sp_caju" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(8000, 780)
+fala = "sp_caju"
+
+[node name="Voz_sp_serra" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(9520, 340)
+fala = "sp_serra"
+
+[node name="Voz_sp_pinturas" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(11480, 630)
+fala = "sp_pinturas"
+
+[node name="Voz_sp_cachoeira" parent="FalasZeca" instance=ExtResource("51_r")]
+position = Vector2(14020, 630)
+fala = "sp_cachoeira"
+
+[node name="BandeirolasChegada" type="Node2D" parent="Decoracao"]
+position = Vector2(16580, 330)
+script = ExtResource("11_r")
+largura = 320
+barriga = 40
+cores = PackedColorArray(0.95, 0.28, 0.22, 1, 0.98, 0.82, 0.20, 1, 0.18, 0.58, 0.88, 1, 0.22, 0.68, 0.36, 1)
+
+[node name="Chegada" parent="." instance=ExtResource("52_r")]
+position = Vector2(16720, 630)
+
+[node name="ZonaAgua1" type="Area2D" parent="."]
+position = Vector2(6520, 960)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("53_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAgua1"]
+shape = SubResource("Rect_30")
+
+[node name="ZonaAguaPoco" type="Area2D" parent="."]
+position = Vector2(15050, 1180)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("53_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAguaPoco"]
+shape = SubResource("Rect_31")
+
+[node name="ZonaAgua2" type="Area2D" parent="."]
+position = Vector2(17030, 960)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("53_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAgua2"]
+shape = SubResource("Rect_32")
+
+[node name="Player" parent="." instance=ExtResource("54_r")]
+position = Vector2(220, 740)
+
+[node name="HUD" parent="." instance=ExtResource("55_r")]

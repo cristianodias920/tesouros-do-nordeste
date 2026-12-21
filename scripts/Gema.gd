@@ -33,13 +33,30 @@ func _on_body_entered(body: Node2D) -> void:
 		remove_from_group("gemas")
 		GameManager.add_gem()
 		if nome != "":
-			_mostrar_nome()
+			_mostrar_nome(body)
 		var tween = create_tween()
 		tween.tween_property(self, "scale", Vector2(1.5, 1.5), 0.15)
 		tween.parallel().tween_property(self, "modulate:a", 0.0, 0.15)
 		tween.tween_callback(queue_free)
 
-func _mostrar_nome() -> void:
+func _posicao_nome(p: Player) -> Vector2:
+	# Nome do tesouro AO LADO do Zeca (à direita, ou à esquerda se não couber), na altura
+	# do peito: nunca fica sobre o rosto dele nem sobre o balão de fala acima da cabeça.
+	var larg := 240.0
+	if p == null or not p.is_inside_tree():
+		return global_position + Vector2(-larg * 0.5, -300.0)
+	var k: float = p.k
+	var lado: float = 70.0 * k + larg * 0.5 + 16.0
+	var centro := p.global_position + Vector2(lado, -118.0 * k)
+	var cam := p.get_viewport().get_camera_2d()
+	if cam:
+		var meia: float = p.get_viewport_rect().size.x * 0.5 / cam.zoom.x
+		var cx: float = cam.get_screen_center_position().x
+		if centro.x + larg * 0.5 > cx + meia - 16.0:
+			centro.x = p.global_position.x - lado
+	return centro - Vector2(larg * 0.5, 20.0)
+
+func _mostrar_nome(body: Node2D) -> void:
 	# Nome da comida sobe e some (fica na fase, fora da gema que vai sumir)
 	var lb := Label.new()
 	lb.text = nome
@@ -49,7 +66,7 @@ func _mostrar_nome() -> void:
 	lb.add_theme_constant_override("outline_size", 8)
 	lb.z_index = 20
 	get_parent().add_child(lb)
-	lb.global_position = global_position + Vector2(-120, -90) * global_scale
+	lb.global_position = _posicao_nome(body as Player)
 	lb.size = Vector2(240, 40)
 	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var t := lb.create_tween()

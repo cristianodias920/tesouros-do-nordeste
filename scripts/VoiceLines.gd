@@ -54,9 +54,22 @@ const LINES: Dictionary = {
 	"rf_marques": "Aqui nasceu o Marquês de Paranaguá!",
 	"rf_pescadores": "Bom dia, pescadores! A lagoa tá cheia de peixe!",
 	"rf_ilha": "Uma ilha no meio da lagoa! Olha quanto peixe, Faísca!",
+	# ---- Fase 1 (nova coleção): Sigefredo Pacheco (balão pronto; áudio será gravado depois) ----
+	"sp_inicio": "Sigefredo Pacheco, aqui vou eu!",
+	"sp_igreja": "Olha a igreja da padroeira, Nossa Senhora da Conceição!",
+	"sp_cavalgada": "Eita, a cavalgada do Dia do Vaqueiro! Que beleza!",
+	"sp_cras": "Essa é a Casa da Comunidade! Aqui todo mundo é bem recebido.",
+	"sp_caju": "Caju novinho! Essas mudas vão virar cajueiros!",
+	"sp_serra": "Lá de cima dá pra ver as chapadas, Faísca!",
+	"sp_pinturas": "Olha as pinturas nas pedras! Que tesouro antigo!",
+	"sp_cachoeira": "A Cachoeira da Pedra Negra! Três quedas d'água, olha só!",
+	"sp_faisca_topo": "Faísca, espera aqui no alto! Vou descer pela escada até o poço!",
+	"sp_poco": "Que poço bonito! Dá vontade de tomar banho!",
+	"sp_todos_tesouros": "Todos os tesouros de Sigefredo Pacheco! Ô terra rica!",
 }
 # Falas genéricas que mudam de texto conforme a fase (o resto é igual em todas)
 const ALIAS_FASE: Dictionary = {
+	"fase1_sigefredo": {"inicio": "sp_inicio", "todos_tesouros": "sp_todos_tesouros"},
 	"fase2_cristalandia": {"inicio": "cris_inicio", "todos_tesouros": "cris_todos_tesouros"},
 	"fase3_riacho_frio": {"inicio": "rf_inicio", "todos_tesouros": "rf_todos_tesouros"},
 }

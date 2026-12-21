@@ -8,7 +8,7 @@ const DADOS = preload("res://historia/historias.gd")
 const CENA := "res://scenes/Historia.tscn"
 
 static var historia_id: String = "corrente"
-static var proxima_cena: String = "res://scenes/Fase1_Corrente.tscn"
+static var proxima_cena: String = "res://scenes/Fase1_SigefredoPacheco.tscn"
 
 static func iniciar(tree: SceneTree, id: String, proxima: String) -> void:
 	historia_id = id

@@ -727,6 +727,11 @@ func descer_do_faisca() -> void:
 	if hud and hud.has_method("mostrar_dica_remontar"):
 		hud.mostrar_dica_remontar()
 
+# Tween do "pulinho para a sela": se o Zeca desmontar antes dele acabar (ex.: desmonta
+# automático no alto da cachoeira), ele é cancelado, senão devolvia a escala de montado
+# (0.63) ao Zeca a pé e os tênis afundavam no chão.
+var tween_montaria: Tween = null
+
 func mount_faisca() -> void:
 	for f in get_tree().get_nodes_in_group("faisca_esperando"):
 		f.queue_free()
@@ -740,6 +745,7 @@ func mount_faisca() -> void:
 	_poeira(global_position, 1.0)
 	var s0: Vector2 = animated_sprite.scale
 	var t := create_tween()
+	tween_montaria = t
 	animated_sprite.offset = Vector2(0, -90)
 	animated_sprite.scale = s0 * Vector2(0.92, 1.08)
 	t.tween_property(animated_sprite, "offset", Vector2.ZERO, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -822,6 +828,10 @@ func dismount_scared(dir_fuga: float = 0.0, fugir: bool = false) -> void:
 	GameManager.is_mounted = false
 	is_coice = false
 	kick_collision.set_deferred("disabled", true)
+	if tween_montaria and tween_montaria.is_valid():
+		tween_montaria.kill()
+	tween_montaria = null
+	animated_sprite.offset = Vector2.ZERO
 	apply_character_scale()
 	AudioManager.play_sfx("mount")
 	if not fugir:

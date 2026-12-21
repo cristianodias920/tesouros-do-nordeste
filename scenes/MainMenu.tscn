@@ -84,7 +84,7 @@ horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="TitleBox"]
 layout_mode = 2
-text = "Aventura no Piauí"
+text = "Aventura pelo Nordeste"
 label_settings = SubResource("LabelSettings_aventura")
 horizontal_alignment = 1
 

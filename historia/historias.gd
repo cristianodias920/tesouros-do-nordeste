@@ -11,6 +11,21 @@ extends RefCounted
 #   balao   - centro do balão (0..1 da tela)
 #   alvo    - para onde aponta o rabinho do balão (cabeça de quem fala, 0..1)
 const HISTORIAS: Dictionary = {
+	# Fase 1 (nova coleção) — Sigefredo Pacheco (Opção A para pinturas rupestres)
+	"sigefredo": [
+		{"imagem": "res://sprites/sigefredo/sig_fundo_cidade.png", "quem": "zeca",
+		 "texto": "Olha, Faísca, o Livro dos Tesouros abriu numa página nova! Vamos conhecer Sigefredo Pacheco, lá no Centro-Norte do Piauí.",
+		 "audio": "", "balao": Vector2(0.5, 0.22), "alvo": Vector2(0.35, 0.45)},
+		{"imagem": "res://sprites/sigefredo/sig_fundo_cidade.png", "quem": "zeca",
+		 "texto": "A cidade tá em festa! É o festejo de Nossa Senhora da Conceição, e hoje tem cavalgada do Dia do Vaqueiro!",
+		 "audio": "", "balao": Vector2(0.5, 0.22), "alvo": Vector2(0.55, 0.45)},
+		{"imagem": "res://sprites/sigefredo/sig_fundo_serra.png", "quem": "zeca",
+		 "texto": "O Piauí guarda pinturas bem antigas nas pedras. E mais adiante tem uma cachoeira enorme, a Pedra Negra!",
+		 "audio": "", "balao": Vector2(0.5, 0.22), "alvo": Vector2(0.45, 0.45)},
+		{"imagem": "res://sprites/sigefredo/sig_cachoeira_pedra_negra.png", "quem": "zeca",
+		 "texto": "Serras, pedras pintadas e água caindo lá do alto. Bora juntar os tesouros, Faísca!",
+		 "audio": "", "balao": Vector2(0.5, 0.20), "alvo": Vector2(0.50, 0.42)},
+	],
 	"corrente": [
 		{"imagem": "res://historia/corrente/card1.jpg", "quem": "zeca",
 		 "texto": "Ei! Meu nome é Zeca, e eu moro aqui no Piauí.",

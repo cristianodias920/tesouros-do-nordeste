@@ -1,7 +1,7 @@
 extends Sprite2D
-# Pessoa animada (Fase 3 ampliada): cada pessoa é um nó separado, com 4 quadros em loop
-# (sprites/riacho_frio/amp/<nome>_0..3.png; os finais do ChatGPT entram com o mesmo nome).
-# Pés na origem do nó. Opcional: anda devagar para lá e para cá (procissão).
+# Pessoa animada: cada pessoa é um nó separado, com 4 quadros em loop
+# (<pasta>/<nome>_0..3.png). Pés na origem do nó. Opcional: anda devagar para lá e para cá.
+@export var pasta: String = "res://sprites/riacho_frio/amp"
 @export var nome: String = "morador_a"
 @export var fps: float = 4.0
 @export var fase: float = 0.0              # desencontra pessoas do mesmo grupo
@@ -19,7 +19,7 @@ func _ready() -> void:
 	add_to_group("pessoas")
 	centered = false
 	for i in 4:
-		quadros.append(load("res://sprites/riacho_frio/amp/%s_%d.png" % [nome, i]))
+		quadros.append(load("%s/%s_%d.png" % [pasta, nome, i]))
 	var e: float = altura / quadros[0].get_height()
 	scale = Vector2(e, e)
 	x0 = position.x

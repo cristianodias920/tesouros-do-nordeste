@@ -58,7 +58,7 @@ func _ready() -> void:
 	_update_touch_positions()
 
 	# Mobile / Touch inicial
-	touch_controls.visible = DisplayServer.is_touchscreen_available()
+	touch_controls.visible = DisplayServer.is_touchscreen_available() or GameManager.celular
 	_build_intro()
 	get_viewport().size_changed.connect(_center_intro)
 	add_to_group("hud")
@@ -310,7 +310,7 @@ func _close_intro() -> void:
 	intro.visible = false
 	get_tree().paused = false
 	GameManager.cronometro_ativo = true
-	touch_controls.visible = DisplayServer.is_touchscreen_available()
+	touch_controls.visible = DisplayServer.is_touchscreen_available() or GameManager.celular
 	if voz_inicio:
 		VoiceLines.say("inicio")
 
@@ -432,7 +432,7 @@ func _on_continuar_checkpoint() -> void:
 	game_over_screen.visible = false
 	get_tree().paused = false
 	GameManager.continuar_do_checkpoint()
-	touch_controls.visible = DisplayServer.is_touchscreen_available()
+	touch_controls.visible = DisplayServer.is_touchscreen_available() or GameManager.celular
 
 # ---------------- Telas novas (montadas por código) ----------------
 var go_btn_ckp: Button

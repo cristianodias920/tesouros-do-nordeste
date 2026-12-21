@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/CabraSaltitante.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/sigefredo/sig_cabra_0.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(96, 86)
+
+[sub_resource type="RectangleShape2D" id="Rect_push"]
+size = Vector2(114, 96)
+
+[node name="CabraSaltitante" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -68)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44)
+shape = SubResource("Rect_body")
+
+[node name="PushArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea"]
+position = Vector2(0, -48)
+shape = SubResource("Rect_push")
