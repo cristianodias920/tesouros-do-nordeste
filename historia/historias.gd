@@ -26,6 +26,21 @@ const HISTORIAS: Dictionary = {
 		 "texto": "Serras, pedras pintadas e água caindo lá do alto. Bora juntar os tesouros, Faísca!",
 		 "audio": "res://audio/historia/sp_h4.ogg", "balao": Vector2(0.72, 0.16), "alvo": Vector2(0.16, 0.28)},
 	],
+	# Fase 2 (nova coleção) — Luís Correia (PI). Narração: res://audio/historia/lc_h1..4.ogg
+	"luis_correia": [
+		{"imagem": "res://historia/luis_correia/card1.jpg", "quem": "zeca",
+		 "texto": "Olha, Faísca, o Livro dos Tesouros abriu numa página nova! Vamos conhecer Luís Correia, no litoral do Piauí!",
+		 "audio": "res://audio/historia/lc_h1.ogg", "balao": Vector2(0.66, 0.16), "alvo": Vector2(0.21, 0.20)},
+		{"imagem": "res://historia/luis_correia/card2.jpg", "quem": "zeca",
+		 "texto": "Antigamente esta cidade se chamava Amarração. Aqui fica a Igreja da padroeira, Nossa Senhora da Conceição!",
+		 "audio": "res://audio/historia/lc_h2.ogg", "balao": Vector2(0.47, 0.15), "alvo": Vector2(0.18, 0.22)},
+		{"imagem": "res://historia/luis_correia/card3.jpg", "quem": "zeca",
+		 "texto": "Olha as pipas de kitesurf no céu! E aquela é a Árvore Penteada, um tamarindeiro moldado pelo vento do mar!",
+		 "audio": "res://audio/historia/lc_h3.ogg", "balao": Vector2(0.60, 0.86), "alvo": Vector2(0.19, 0.22)},
+		{"imagem": "res://historia/luis_correia/card4.jpg", "quem": "zeca",
+		 "texto": "E no fim da viagem, o rio Igaraçu encontra o mar! Bora juntar os tesouros da praia, Faísca!",
+		 "audio": "res://audio/historia/lc_h4.ogg", "balao": Vector2(0.66, 0.15), "alvo": Vector2(0.19, 0.22)},
+	],
 	"corrente": [
 		{"imagem": "res://historia/corrente/card1.jpg", "quem": "zeca",
 		 "texto": "Ei! Meu nome é Zeca, e eu moro aqui no Piauí.",

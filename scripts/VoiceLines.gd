@@ -66,10 +66,23 @@ const LINES: Dictionary = {
 	"sp_faisca_topo": "Faísca, espera aqui no alto! Vou descer pela escada até o poço!",
 	"sp_poco": "Que poço bonito! Dá vontade de tomar banho!",
 	"sp_todos_tesouros": "Todos os tesouros de Sigefredo Pacheco! Ô terra rica!",
+	# ---- Fase 2 (nova coleção): Luís Correia (áudio: res://audio/voz/lc_01..11.ogg) ----
+	"lc_01": "Luís Correia, aqui vou eu!",
+	"lc_02": "Olha o mar, Faísca! Que praia linda!",
+	"lc_03": "A Igreja de Nossa Senhora da Conceição, padroeira da cidade!",
+	"lc_04": "Essa é a Casa da Comunidade! Aqui todo mundo é bem recebido.",
+	"lc_05": "A Lagoa do Sobradinho, cercada de dunas douradas!",
+	"lc_06": "Olha quanta pipa de kitesurf no céu! O vento aqui é forte!",
+	"lc_07": "Praia do Coqueiro! Na maré baixa aparecem os corais!",
+	"lc_08": "A Árvore Penteada! O vento penteou ela todinha!",
+	"lc_09": "Olha os caranguejos no manguezal!",
+	"lc_10": "Filhotes de tartaruga indo para o mar! Vamos cuidar deles!",
+	"lc_11": "O rio Igaraçu encontrando o mar! Todos os tesouros de Luís Correia!",
 }
 # Falas genéricas que mudam de texto conforme a fase (o resto é igual em todas)
 const ALIAS_FASE: Dictionary = {
 	"fase1_sigefredo": {"inicio": "sp_inicio", "todos_tesouros": "sp_todos_tesouros"},
+	"fase2_luis_correia": {"inicio": "lc_01", "todos_tesouros": "lc_11"},
 	"fase2_cristalandia": {"inicio": "cris_inicio", "todos_tesouros": "cris_todos_tesouros"},
 	"fase3_riacho_frio": {"inicio": "rf_inicio", "todos_tesouros": "rf_todos_tesouros"},
 }
